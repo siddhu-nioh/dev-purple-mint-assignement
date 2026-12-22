@@ -92,10 +92,19 @@ function postgresStore(url: string): Store {
   // `prepare: false` is needed by Supabase's transaction pooler (port 6543).
   const sql = postgres(url, { prepare: false, max: 3, idle_timeout: 20, connect_timeout: 10, onnotice: () => {} });
   let setup: Promise<void> | null = null;
+  // True once the tables exist and are locked down. The setup is one transaction, so its last table speaks for all.
+  const isSetUp = async (q: postgres.Sql | postgres.TransactionSql) => {
+    const [t] = await q<{ ok: boolean }[]>`select coalesce((select relrowsecurity from pg_class where oid = to_regclass('app_otps')), false) as ok`;
+    return t.ok && (await q`select 1 from app_users where id = ${DEMO_USER_ID}`).length > 0;
+  };
   const init = async () => {
+    // Changing tables locks them. Vercel starts new copies of the app at any time, so only do it when needed,
+    // or it can deadlock with visitors already using the site.
+    if (await isSetUp(sql)) return;
     const schema = await readFile(path.join(process.cwd(), "backend", "schema.sql"), "utf8");
     await sql.begin(async (tx) => {
       await tx`select pg_advisory_xact_lock(482916)`; // two cold starts must not create tables at once
+      if (await isSetUp(tx)) return; // another copy finished while we waited
       await tx.unsafe(schema);
       const u = await demoUser();
       await tx`insert into app_users (id, email, password_hash, first_name, last_name, username)
