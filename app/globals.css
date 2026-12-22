@@ -23,6 +23,7 @@
 
 @layer base {
   html { color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   button:not(:disabled), [role="button"], summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   input:focus-visible, textarea:focus-visible { outline: none; }

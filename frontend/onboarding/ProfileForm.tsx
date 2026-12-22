@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { api, messageOf, RequestError } from "@/frontend/api";
 import { Icon } from "@/frontend/components/Icon";
-import { AuthBackdrop } from "@/frontend/components/Landing";
+import { AuthBackdrop } from "@/frontend/components/AuthBackdrop";
 import { FormButton } from "@/frontend/components/ui";
 import { isUsername } from "@/shared/validate";
 import type { Profile } from "@/shared/types";

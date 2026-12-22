@@ -6,11 +6,13 @@ import { api } from "@/frontend/api";
 import { Icon, type IconName } from "@/frontend/components/Icon";
 import type { Profile } from "@/shared/types";
 import { MOMENTS } from "@/shared/moments";
+import { OFFERS } from "@/frontend/sample/data";
+import { clearSaved, useSaved } from "@/frontend/sample/useSaved";
 import { useDemo } from "./Demo";
 
-const GROUPS: { title: string; items: { href: string; label: string; icon: IconName; badge?: number }[] }[] = [
+const GROUPS: { title: string; items: { href: string; label: string; icon: IconName }[] }[] = [
   { title: "OVERVIEW", items: [{ href: "/home", label: "Home", icon: "home" }, { href: "/bookings", label: "Bookings", icon: "calendar" }, { href: "/messages", label: "Messages", icon: "messages" }, { href: "/analytics", label: "Analytics", icon: "analytics" }] },
-  { title: "MAIN", items: [{ href: "/brands", label: "Brands & Work", icon: "handshake", badge: 3 }, { href: "/dm-automation", label: "DM Automation", icon: "bolt" }, { href: "/scheduling", label: "Scheduling Posts", icon: "gallery" }] },
+  { title: "MAIN", items: [{ href: "/brands", label: "Brands & Work", icon: "handshake" }, { href: "/dm-automation", label: "DM Automation", icon: "bolt" }, { href: "/scheduling", label: "Scheduling Posts", icon: "gallery" }] },
   { title: "MORE", items: [{ href: "/wallet", label: "Wallet & Earnings", icon: "wallet" }, { href: "/learn", label: "Learn & Earn", icon: "book" }] },
 ];
 const initials = (a: string, b: string) => `${a[0] ?? ""}${b[0] ?? ""}`.toUpperCase() || "ME";
@@ -27,6 +29,7 @@ export function Sidebar({ profile }: { profile: Profile }) {
   const [menu, setMenu] = useState(false);
   const menuBox = useRef<HTMLDivElement>(null);
   const { moment, setMoment } = useDemo();
+  const newOffers = useSaved("offers", OFFERS)[0].filter((o) => o.state === "new").length;
   const [seen, setSeen] = useState(path);
   if (seen !== path) { setSeen(path); setOpen(false); setMenu(false); }
 
@@ -38,7 +41,7 @@ export function Sidebar({ profile }: { profile: Profile }) {
     return () => { document.removeEventListener("mousedown", out); document.removeEventListener("keydown", esc); };
   }, [menu, open]);
 
-  const logout = async () => { await api("auth/logout", "POST").catch(() => {}); window.location.href = "/login"; };
+  const logout = async () => { await api("auth/logout", "POST").catch(() => {}); clearSaved(); window.location.href = "/login"; };
   // The design pairs Aanya's page with the "Karina Dang" account card, so the demo account shows the same.
   const account = profile.isDemo ? { a: "Karina", b: "Dang", mail: "karinadang.design@gmai" } : { a: profile.firstName, b: profile.lastName, mail: profile.email ?? "Signed in with mobile" };
 
@@ -60,11 +63,12 @@ export function Sidebar({ profile }: { profile: Profile }) {
             <div key={g.title} className="mb-[23px]">
               <p className="mb-[7px] px-[10px] text-[12px] leading-4 text-muted">{g.title}</p>
               {g.items.map((i) => {
+                const badge = i.href === "/brands" ? newOffers : 0;
                 const active = path === i.href || path.startsWith(`${i.href}/`);
                 return (
                   <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} className={`flex h-11 items-center gap-[11px] rounded-lg border px-[10px] text-[16px] ${active ? "my-px border-line bg-white" : "border-transparent hover:bg-white/70"}`}>
                     <Icon name={i.icon} size={16} weight={1.3} /><span className="flex-1">{i.label}</span>
-                    {i.badge && <span className="flex size-[18px] items-center justify-center rounded-full bg-red text-[12px] text-white" aria-label={`${i.badge} new`}>{i.badge}</span>}
+                    {badge > 0 && <span className="flex size-[18px] items-center justify-center rounded-full bg-red text-[12px] text-white" aria-label={`${badge} new`}>{badge}</span>}
                   </Link>
                 );
               })}

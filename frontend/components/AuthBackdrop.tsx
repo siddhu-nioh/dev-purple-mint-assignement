@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-/** The lo-fi landing page. It is also the blurred background behind every sign-in card. */
-export function Landing() {
+/** The grey wireframe from the design. It only appears blurred, behind every sign-in card. */
+function Wireframe() {
   return (
     <div className="min-h-[1024px] bg-[#fafafa] font-inter">
       <header className="flex h-[65px] items-center justify-between bg-[#f5f5f5] px-6">
@@ -31,7 +31,7 @@ export function Landing() {
 export function AuthBackdrop({ soft = false }: { soft?: boolean }) {
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden bg-[#fafafa]" aria-hidden="true" inert>
-      <div className="-mt-[27px]" style={{ filter: `blur(${soft ? 4 : 10}px)` }}><Landing /></div>
+      <div className="-mt-[27px]" style={{ filter: `blur(${soft ? 4 : 10}px)` }}><Wireframe /></div>
       <div className={`absolute inset-0 ${soft ? "bg-white/80" : "bg-white/50"}`} />
     </div>
   );

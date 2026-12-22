@@ -40,7 +40,19 @@ To keep the data, copy `.env.example` to `.env.local`, fill in `DATABASE_URL`, a
 - **Website preview:** pick a colour and a font and see them change
 - **Bookings:** requests, details panel, accept, decline with a reason and undo, cancel one or all calls, past calls
 - **Availability:** weekly hours, copy hours to other days, unavailable days with a clash warning, booking rules, prices, and a warning before you lose unsaved changes
-- **Home:** call reminder and live call notices
+- **Home:** next calls, new requests, sample totals, a call reminder and live call notices
+- **Landing page:** a working navbar, features, steps, sample prices and FAQ
+- **Messages, Analytics, Brands, DM Automation, Scheduling, Wallet, Learn:** working pages with sample data
+
+## Where this goes beyond the design
+
+The sign-in and booking screens follow the Figma frames closely. Three things were grey placeholders in the design, so they are filled in here:
+
+- The landing page keeps the wireframe's layout (navbar, headline, two buttons, large image). The original wireframe still shows, blurred, behind the sign-in cards.
+- The Home dashboard keeps the same block sizes.
+- The other menu pages have no frame. Their changes are saved in your browser only, and logging out clears them.
+
+People, brands, prices and numbers are made up. Photos in `public/photos` are from [Unsplash](https://unsplash.com/license).
 
 ## Folders
 
@@ -75,4 +87,3 @@ To keep the data, copy `.env.example` to `.env.local`, fill in `DATABASE_URL`, a
 - An error keeps the sign-in card where it is, so fields do not jump.
 - The photo in the crop frame is a real person, so it is not included. You upload your own.
 - Pricing, Past calls, cancel dialogs and the call lobby have no frame. They follow the same style.
-- The other menu items open a short placeholder page.
