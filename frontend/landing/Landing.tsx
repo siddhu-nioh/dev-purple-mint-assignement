@@ -25,18 +25,18 @@ const FAQ = [
 const h2 = "text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] sm:text-[40px]";
 const wrap = "mx-auto max-w-[1160px] px-5";
 
-export function Landing() {
+export function Landing({ dashboard }: { dashboard: string | null }) {
   return (
     <div className="bg-white">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
-      <LandingNav />
+      <LandingNav dashboard={dashboard} />
       <main id="main">
         <section className={`${wrap} pt-14 text-center sm:pt-20`}>
           <p className="text-[13px] font-medium text-brand">For coaches, teachers and creators</p>
           <h1 className="mx-auto mt-4 max-w-[760px] text-balance text-[42px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[64px]">Get paid for the calls your fans ask for</h1>
           <p className="mx-auto mt-5 max-w-[560px] text-pretty text-[18px] leading-7 text-muted">Set your hours, name your price and share one link. Fans book a video or voice call, and you decide who gets a yes.</p>
           <div className="mt-7 flex flex-col justify-center gap-3 text-[16px] font-medium sm:flex-row">
-            <Link href="/login" className="flex h-12 items-center justify-center rounded-xl bg-brand px-7 text-white transition-colors hover:bg-[#4a20e6]">Get Started</Link>
+            <Link href={dashboard ?? "/login"} className="flex h-12 items-center justify-center rounded-xl bg-brand px-7 text-white transition-colors hover:bg-[#4a20e6]">{dashboard ? "Open dashboard" : "Get Started"}</Link>
             <DemoButton className="h-12 w-full rounded-xl border border-line px-7 hover:bg-soft" />
           </div>
           <div className="relative mt-12 pb-20 sm:pb-0">
@@ -91,12 +91,12 @@ export function Landing() {
         <section className={`${wrap} pt-24 sm:pt-32`}>
           <div className="relative overflow-hidden rounded-[24px] bg-ink">
             <img src="/photos/beach.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-ink/70 sm:bg-transparent sm:bg-linear-to-r sm:from-ink sm:from-35% sm:to-ink/10" />
-            <div className="relative px-6 py-16 text-white sm:px-14 sm:py-24"><h2 className={`${h2} max-w-[440px]`}>Your next booking is one link away</h2><div className="mt-7 flex flex-col gap-3 text-[16px] font-medium sm:flex-row"><Link href="/login" className="flex h-12 items-center justify-center rounded-xl bg-white px-7 text-ink hover:bg-soft">Join as a Creator</Link><DemoButton className="h-12 w-full rounded-xl border border-white/60 px-7 hover:bg-white/10" /></div></div>
+            <div className="relative px-6 py-16 text-white sm:px-14 sm:py-24"><h2 className={`${h2} max-w-[440px]`}>Your next booking is one link away</h2><div className="mt-7 flex flex-col gap-3 text-[16px] font-medium sm:flex-row"><Link href={dashboard ?? "/login"} className="flex h-12 items-center justify-center rounded-xl bg-white px-7 text-ink hover:bg-soft">{dashboard ? "Open dashboard" : "Join as a Creator"}</Link><DemoButton className="h-12 w-full rounded-xl border border-white/60 px-7 hover:bg-white/10" /></div></div>
           </div>
         </section>
       </main>
       <footer className={`${wrap} mt-20 border-t border-line py-10 text-[14px] text-muted`}>
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center"><span className="text-ink"><Logo /></span><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">{[["#features", "Features"], ["#how", "How it works"], ["#pricing", "Pricing"], ["#faq", "FAQ"], ["/login", "Sign In"]].map(([href, t]) => <a key={t} href={href} className="hover:text-ink">{t}</a>)}</nav></div>
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center"><span className="text-ink"><Logo /></span><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">{[["#features", "Features"], ["#how", "How it works"], ["#pricing", "Pricing"], ["#faq", "FAQ"], dashboard ? [dashboard, "Dashboard"] : ["/login", "Sign In"]].map(([href, t]) => <a key={t} href={href} className="hover:text-ink">{t}</a>)}</nav></div>
         <p className="mt-6">A demo project with sample names and prices. Photos from Unsplash.</p>
       </footer>
     </div>
