@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #18171d;
+  --color-body: #353241;
+  --color-muted: #5f5f69;
+  --color-faint: #8b8a93;
+  --color-line: #e2e0e6;
+  --color-soft: #f5f6f9;
+  --color-beige: #f1f0ec;
+  --color-danger: #db332e;
+  --color-red: #e5484d;
+  --color-brand: #5b2eff;
+  --color-amber: #ad5700;
+  --color-amber-soft: #fff4e5;
+  --color-green: #1d8a4a;
+  --color-green-soft: #e9f7ef;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-inter: var(--font-inter-face), system-ui, sans-serif;
+  --shadow-card: 0 4px 12px rgb(24 23 29 / 0.08);
+  --shadow-pop: 0 16px 40px rgb(24 23 29 / 0.22);
+}
+
+@layer base {
+  html { color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible { outline: none; }
+  input::placeholder, textarea::placeholder { color: #6c6c77; opacity: 1; }
+}
+
+@utility checker {
+  background: conic-gradient(#ebebeb 25%, #fafafa 0 50%, #ebebeb 0 75%, #fafafa 0) 0 0 / 9px 9px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+@keyframes slide { from { transform: translateX(100%); } }
+@keyframes shimmer { 50% { opacity: 0.55; } }
+.animate-pop { animation: pop 0.16s ease-out; }
+.animate-slide { animation: slide 0.22s ease-out; }
+.skeleton { animation: shimmer 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+.zoom { appearance: none; background: linear-gradient(#e2e0e6, #e2e0e6) center / 100% 4px no-repeat; border-radius: 4px; }
+.zoom::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #d9d9d9; border: 1px solid #cfcdd4; }
+.zoom::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #d9d9d9; border: 1px solid #cfcdd4; }
+input::-ms-reveal, input::-ms-clear { display: none; }
